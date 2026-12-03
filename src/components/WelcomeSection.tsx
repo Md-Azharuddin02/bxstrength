@@ -1,6 +1,8 @@
 import React from 'react';
 import { ViewPage } from '../types';
 import { CheckCircle2, Award, Users, ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { PAGE_PATHS } from '../routes';
 
 interface WelcomeSectionProps {
   onNavigate: (page: ViewPage) => void;
@@ -53,13 +55,13 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({ onNavigate }) =>
             </div>
 
             <div className="pt-4">
-              <button
-                onClick={() => onNavigate('about')}
+              <Link
+                to={PAGE_PATHS.about}
                 className="w-full sm:w-auto bg-[#E52165] hover:bg-[#c41551] text-white font-extrabold text-xs tracking-widest uppercase px-8 py-4 transition-all shadow-md shadow-pink-500/20 transform hover:-translate-y-0.5 active:translate-y-0 min-h-[44px] flex items-center justify-center"
                 id="btn-welcome-learn-more"
               >
                 LEARN MORE ABOUT US
-              </button>
+              </Link>
             </div>
           </div>
 

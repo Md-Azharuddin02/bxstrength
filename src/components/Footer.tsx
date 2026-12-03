@@ -2,6 +2,8 @@ import React from 'react';
 import { ViewPage } from '../types';
 import { Mail, MapPin, ArrowRight } from 'lucide-react';
 import { cloudinaryImage } from '../utils/image';
+import { Link } from 'react-router-dom';
+import { PAGE_PATHS } from '../routes';
 
 interface FooterProps {
   onNavigate: (page: ViewPage) => void;
@@ -60,6 +62,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
     onNavigate(page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+  const handleLinkClick = (e: React.MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
     <footer className="bg-[#0a0a0a] text-zinc-400 pt-16 pb-8 border-t border-zinc-800 font-sans">
@@ -97,10 +103,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <ul className="space-y-1 text-sm">
               {NAV_LINKS.map(({ label, page }) => (
                 <li key={label}>
-                  <button onClick={() => handleNav(page)} className={`group flex items-center gap-2 py-1.5 hover:text-white transition-colors cursor-pointer ${FOCUS}`}>
+                  <Link to={PAGE_PATHS[page]} onClick={handleLinkClick} className={`group flex items-center gap-2 py-1.5 hover:text-white transition-colors cursor-pointer ${FOCUS}`}>
                     <ArrowRight className="w-3.5 h-3.5 text-zinc-500 group-hover:text-[#CCFF00] group-hover:translate-x-0.5 transition-all" aria-hidden="true" />
                     {label}
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -138,9 +144,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <p className="text-center md:text-left">&copy; 2026 BxStrength. All rights reserved.</p>
           <nav aria-label="Legal">
             <ul className="flex flex-wrap items-center justify-center md:justify-end gap-x-6 gap-y-2">
-              <li><button onClick={() => handleNav('terms')} className={`hover:text-white transition-colors cursor-pointer ${FOCUS}`}>Terms</button></li>
-              <li><button onClick={() => handleNav('privacy')} className={`hover:text-white transition-colors cursor-pointer ${FOCUS}`}>Privacy</button></li>
-              <li><button onClick={() => handleNav('onboarding_terms')} className={`text-zinc-200 font-bold hover:text-[#CCFF00] transition-colors cursor-pointer ${FOCUS}`}>Onboarding &amp; Checkout Policies</button></li>
+            <li><Link to={PAGE_PATHS.terms} onClick={handleLinkClick} className={`hover:text-white transition-colors cursor-pointer ${FOCUS}`}>Terms</Link></li>
+              <li><Link to={PAGE_PATHS.privacy} onClick={handleLinkClick} className={`hover:text-white transition-colors cursor-pointer ${FOCUS}`}>Privacy</Link></li>
+              <li><Link to={PAGE_PATHS.onboarding_terms} onClick={handleLinkClick} className={`text-zinc-200 font-bold hover:text-[#CCFF00] transition-colors cursor-pointer ${FOCUS}`}>Onboarding &amp; Checkout Policies</Link></li>
             </ul>
           </nav>
         </div>

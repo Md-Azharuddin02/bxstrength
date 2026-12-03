@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import { normalizeRole } from "../utils/auth";
 import { cloudinaryImage } from '../utils/image';
+import { Link } from "react-router-dom";
+import { PAGE_PATHS } from "../routes";
 interface HeaderProps {
   currentPage: ViewPage | null;
   onNavigate: (page: ViewPage) => void;
@@ -23,7 +25,6 @@ interface HeaderProps {
   onOpenLogin: () => void;
   onOpenRegister: () => void;
 }
-
 
 export const Header: React.FC<HeaderProps> = ({
   currentPage,
@@ -86,6 +87,11 @@ export const Header: React.FC<HeaderProps> = ({
   const handleNav = (page: ViewPage) => {
     setMobileMenuOpen(false);
     onNavigate(page);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  const handleLinkClick = (e: React.MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -162,8 +168,9 @@ export const Header: React.FC<HeaderProps> = ({
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Brand Logo */}
-          <button
-            onClick={() => handleNav("home")}
+          <Link
+            to={PAGE_PATHS.home}
+            onClick={handleLinkClick}
             className="flex items-center gap-3 group text-left focus:outline-none cursor-pointer"
             id="brand-logo"
             aria-label="BxStrength Home"
@@ -173,7 +180,7 @@ export const Header: React.FC<HeaderProps> = ({
               alt="BxStrength Logo"
               className="h-10 sm:h-14 md:h-16 lg:h-18 w-auto max-w-[220px] sm:max-w-[280px] md:max-w-[340px] object-contain rounded-lg shadow-lg group-hover:opacity-90 transition-all"
             />
-          </button>
+          </Link>
 
           {/* Primary Action Suite */}
           <div className="hidden lg:flex items-center gap-3">
@@ -318,9 +325,11 @@ export const Header: React.FC<HeaderProps> = ({
             {navItems.map((item) => {
               const isActive = currentPage === item.page;
               return (
-                <button
+                <Link
                   key={item.label}
-                  onClick={() => handleNav(item.page)}
+                  to={PAGE_PATHS[item.page]}
+                  onClick={handleLinkClick}
+                  aria-current={isActive ? "page" : undefined}
                   className={`text-xs font-black tracking-widest uppercase transition-colors duration-200 px-3 py-1.5 rounded-md cursor-pointer flex items-center gap-1.5 border ${
                     isActive
                       ? "bg-zinc-800 text-white shadow-sm border-zinc-700"
@@ -328,7 +337,7 @@ export const Header: React.FC<HeaderProps> = ({
                   }`}
                 >
                   {item.label}
-                </button>
+                </Link>
               );
             })}
           </nav>
@@ -360,15 +369,17 @@ export const Header: React.FC<HeaderProps> = ({
               }
               const isActive = currentPage === item.page;
               return (
-                <button
+                <Link
                   key={item.label}
-                  onClick={() => handleNav(item.page)}
+                  to={PAGE_PATHS[item.page]}
+                  onClick={handleLinkClick}
+                  aria-current={isActive ? "page" : undefined}
                   className={`text-left text-xs font-black tracking-widest py-2.5 uppercase border-b border-zinc-800 flex items-center justify-between ${
                     isActive ? "text-white" : "text-zinc-400"
                   }`}
                 >
                   <span>{item.label}</span>
-                </button>
+                </Link>
               );
             })}
 
